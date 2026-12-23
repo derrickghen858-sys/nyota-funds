@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B7A2F">
+
+<title>NYOTA FUNDS - Payment Successful</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+overflow-y:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(34,197,94,.35),transparent 28%),
+        radial-gradient(circle at 90% 90%,rgba(59,130,246,.35),transparent 28%),
+        linear-gradient(135deg,#0B7A2F,#2563EB);
+    color:white;
+}
+
+/* Card */
+
+.container{
+    width:100%;
+    max-width:420px;
+    padding:15px;
+    position:relative;
+    z-index:10;
+}
+
+.card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:22px;
+    padding:30px 22px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.30);
+}
+
+.badge{
+    display:inline-block;
+    background:#16A34A;
+    padding:8px 18px;
+    border-radius:40px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.check{
+    width:90px;
+    height:90px;
+    margin:auto;
+    margin-bottom:18px;
+    border-radius:50%;
+    background:#16A34A;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:46px;
+    animation:pop .6s ease;
+}
+
+@keyframes pop{
+    0%{
+        transform:scale(.2);
+    }
+    70%{
+        transform:scale(1.15);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.name{
+    font-size:21px;
+    font-weight:bold;
+    color:#DCFCE7;
+    margin-bottom:18px;
+}
+
+p{
+    color:rgba(255,255,255,.92);
+    line-height:1.6;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:18px;
+    border:none;
+    border-radius:12px;
+    background:#16A34A;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#15803D;
+}
+
+/* Flowers */
+
+.flower{
+    position:fixed;
+    top:-60px;
+    pointer-events:none;
+    z-index:1;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+    0%{
+        transform:
+            translateY(-80px)
+            rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:
+            translateY(110vh)
+            rotate(1080deg);
+        opacity:.15;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:400px){
+
+    .container{
+        max-width:390px;
+        padding:10px;
+    }
+
+    .card{
+        padding:24px 18px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    .name{
+        font-size:18px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="badge">
+🌟 NYOTA FUNDS
+</div>
+
+<div class="check">
+✓
+</div>
+
+<h1>Congratulations!</h1>
+
+<div
+    class="name"
+    id="applicantName"
+>
+    Applicant
+</div>
+
+<p>
+Your payment has been confirmed successfully.
+</p>
+
+<p>
+Your NYOTA FUNDS application has been submitted for final verification.
+</p>
+
+<p>
+You are now one step closer to completing your application.
+</p>
+
+<p>
+Thank you for choosing NYOTA FUNDS.
+</p>
+
+<button onclick="finish()">
+Finish
+</button>
+
+</div>
+
+</div>
+
+<script>
+"use strict";
+
+/* Applicant name */
+
+const applicant =
+    localStorage.getItem("fullname") ||
+    localStorage.getItem("fullName") ||
+    localStorage.getItem("applicantName") ||
+    "Applicant";
+
+document.getElementById(
+    "applicantName"
+).textContent = applicant;
+
+/* Flower celebration */
+
+const flowers = [
+    "🌸",
+    "🌺",
+    "🌹",
+    "🌼",
+    "🌷",
+    "🌻",
+    "💐",
+    "🌿"
+];
+
+function createFlower(){
+
+    const flower =
+        document.createElement("div");
+
+    flower.className = "flower";
+
+    flower.textContent =
+        flowers[
+            Math.floor(
+                Math.random()*flowers.length
+            )
+        ];
+
+    flower.style.left =
+        Math.random()*100 + "vw";
+
+    flower.style.fontSize =
+        (20 + Math.random()*28) + "px";
+
+    flower.style.animationDuration =
+        (4 + Math.random()*5) + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(function(){
+
+        flower.remove();
+
+    },9000);
+
+}
+
+/* Start with many flowers */
+
+for(let i=0;i<50;i++){
+
+    setTimeout(
+        createFlower,
+        i*70
+    );
+
+}
+
+/* Continue every 120ms */
+
+const flowerInterval =
+    setInterval(
+        createFlower,
+        120
+    );
+
+/* Keep for 20 minutes */
+
+setTimeout(function(){
+
+    clearInterval(flowerInterval);
+
+},20*60*1000);
+
+function finish(){
+
+    alert(
+        "Thank you for choosing NYOTA FUNDS."
+    );
+
+}
+</script>
+
+
+<!-- WhatsApp Floating Button -->
+<div class="whatsapp-widget">
+    <div class="whatsapp-tooltip">Chat with us</div>
+
+    <a
+        href="https://wa.me/254184011454?text=Hi%20NYOTA%20Funds%2C%20I%20need%20assistance."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        class="whatsapp-button"
+    >
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.44 1.75 6.33L3 29l6.86-1.7A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.02 0-3.99-.54-5.71-1.56l-.41-.24-4.07 1.01 1.05-3.97-.27-.43A10.56 10.56 0 1 1 16 26.6zm5.8-7.92c-.32-.16-1.9-.94-2.19-1.05-.29-.11-.5-.16-.71.16-.21.32-.81 1.05-.99 1.27-.18.21-.36.24-.68.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.36.48-.54.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.63s1.13 3.05 1.29 3.26c.16.21 2.22 3.39 5.38 4.76.75.32 1.34.51 1.8.65.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/>
+        </svg>
+    </a>
+</div>
+
+<style>
+.whatsapp-widget{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:99999;
+    font-family:Arial,sans-serif;
+}
+
+.whatsapp-button{
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    box-shadow:0 6px 20px rgba(0,0,0,.30);
+    transition:transform .25s ease,box-shadow .25s ease;
+    animation:whatsappPulse 2.5s infinite;
+}
+
+.whatsapp-button svg{
+    width:35px;
+    height:35px;
+    fill:white;
+}
+
+.whatsapp-button:hover{
+    transform:scale(1.1);
+}
+
+.whatsapp-tooltip{
+    position:absolute;
+    right:75px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#111827;
+    color:white;
+    padding:10px 15px;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+    opacity:0;
+    visibility:hidden;
+    transition:.25s ease;
+}
+
+.whatsapp-widget:hover .whatsapp-tooltip{
+    opacity:1;
+    visibility:visible;
+}
+
+@keyframes whatsappPulse{
+    0%{
+        box-shadow:0 0 0 0 rgba(37,211,102,.5);
+    }
+    70%{
+        box-shadow:0 0 0 13px rgba(37,211,102,0);
+    }
+    100%{
+        box-shadow:0 0 0 0 rgba(37,211,102,0);
+    }
+}
+
+@media(max-width:600px){
+    .whatsapp-widget{
+        right:15px;
+        bottom:15px;
+    }
+
+    .whatsapp-button{
+        width:58px;
+        height:58px;
+    }
+
+    .whatsapp-tooltip{
+        display:none;
+    }
+}
+</style>
+
+</body>
+</html>
+
